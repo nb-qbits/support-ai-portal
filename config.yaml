@@ -1,0 +1,37 @@
+app:
+  name: Support Intelligence Portal
+  environment: dev
+
+models:
+  churn:
+    endpoint: http://localhost:8000/predict_churn
+    explain_endpoint: http://localhost:8000/explain_churn
+    summarize_endpoint: http://localhost:8000/llm/summarize_churn
+    actions_endpoint: http://localhost:8000/recommend_actions
+  ran:
+    correlate_endpoint: http://localhost:8000/correlate_ran
+    explain_endpoint: http://localhost:8000/explain_churn_ran
+
+  llm:
+    name: llama-3-8b-lora
+    endpoint: http://localhost:8000/llm/investigate
+    temperature: 0.2
+    max_tokens: 512
+
+trustyai:
+  enabled: false
+
+mcp:
+  execute_action_endpoint: http://localhost:8000/mcp/execute_action
+  list_actions_endpoint: http://localhost:8000/mcp/actions
+  promote_action_endpoint: http://localhost:8000/mcp/promote_action
+
+jira:
+  enabled: false
+  project_key: NOC
+
+rbac:
+  role: tier2
+
+data:
+  churn_dataset: data/telecom_customer_churn.xlsx
